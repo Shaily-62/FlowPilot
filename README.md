@@ -104,6 +104,3 @@ Uploads: extension, magic bytes, size cap (5 MB), row cap, formula-injection neu
 
 Day-first date convention for numeric dates. Scanned PDFs need OCR (not configured). Forecast accuracy is measured on one holdout window of synthetic data and says so. Classifier seed examples are small; corrections update it per user in memory only. Dev tokens (`demo-*`) must be disabled with `DEMO_MODE=false` in any shared deployment.
 
-## Next phases
-
-1. Run and fix the API, the frontend build and the SQL on a machine with network access. 2. Supabase repository for persistence and real auth (sign-up screen). 3. Visual and mobile pass in a real browser, plus Hindi labels. 4. RLS tests. 5. Consent UI, rate limiting, OCR option.
