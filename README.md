@@ -94,6 +94,9 @@ flowchart LR
   ADAPTER -. future, approved only .-> LIVE[Paytm live adapter: not implemented]
 ```
 
+## Screenshot
+
+
 Key rules enforced in code: backend role checks on every route; LLM never computes totals and its output is discarded if it contains a number not in the facts; no payment from uploaded documents; wallet actions need explicit confirmation plus an idempotency key; amounts for payouts come from the server's record, not the client.
 
 ## Security and privacy notes
