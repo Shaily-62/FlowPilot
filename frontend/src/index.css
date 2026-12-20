@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { color-scheme: light; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-paper text-ink font-sans antialiased; font-variant-numeric: tabular-nums; }
+  h1, h2, h3 { @apply font-display tracking-tight text-brand; }
+  :focus-visible { outline: 3px solid #00BAF2; outline-offset: 2px; border-radius: 4px; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold min-h-[44px] transition-colors disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply btn bg-brand text-white hover:bg-brand-dark; }
+  .btn-cyan { @apply btn bg-cyan text-brand-dark hover:bg-cyan-deep hover:text-white; }
+  .btn-quiet { @apply btn border border-rule bg-white text-brand hover:bg-cyan-soft; }
+  .btn-danger { @apply btn border border-short text-short bg-white hover:bg-short-soft; }
+  .input { @apply w-full rounded-lg border border-rule bg-white px-3 py-2.5 text-base min-h-[44px] focus:border-cyan; }
+  .label { @apply mb-1 block text-sm font-medium text-ink; }
+  .hint { @apply mt-1 text-sm text-muted; }
+  .num { font-variant-numeric: tabular-nums; @apply text-right; }
+  .panel { @apply rounded-xl border border-rule bg-white p-4 sm:p-5; }
+  /* ledger: ruled rows with a margin mark that carries status */
+  .ledger { @apply overflow-hidden rounded-xl border border-rule bg-white; }
+  .ledger-row { @apply grid items-baseline gap-x-4 gap-y-1 border-b border-rule px-4 py-3 border-l-4 border-l-transparent last:border-b-0; }
+  .ledger-row[data-tone="short"] { @apply border-l-short bg-short-soft/40; }
+  .ledger-row[data-tone="ok"] { @apply border-l-ok; }
+  .ledger-row[data-tone="warn"] { @apply border-l-sim; }
+  .ledger-row[data-tone="info"] { @apply border-l-cyan; }
+}
